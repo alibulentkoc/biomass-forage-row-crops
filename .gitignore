@@ -10,3 +10,6 @@ Thumbs.db
 *.SAFE/
 *.token
 .env
+
+# Lab-generated figures/outputs are reproducible — don't version them
+labs/*/output/
