@@ -1,0 +1,8 @@
+# Module 2 — Field Sampling Design and Clip-and-Weigh Protocols
+
+See the full module description, key topics, hands-on activity, and reflection prompt in
+[`../../syllabus/biomass_estimation_short_course.md`](../../syllabus/biomass_estimation_short_course.md)
+(Section 5). Real study material mapped to this module is listed in
+[`../../references/lab_sources.md`](../../references/lab_sources.md).
+
+_Add slides, notes, and instructor materials for this module here._

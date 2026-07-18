@@ -1,0 +1,40 @@
+# Licensing
+
+This repository uses a split license appropriate to a teaching + research resource.
+
+## Course content — CC-BY-4.0
+The course text, syllabus, module content, and references
+(`syllabus/`, `modules/`, `references/`, and all Markdown documentation) are licensed under the
+**Creative Commons Attribution 4.0 International License (CC-BY-4.0)**.
+https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt this material for any purpose, provided you give appropriate
+credit to the Koc Forage Robotics Research Group (Clemson University) and cite the underlying
+research works listed in `references/lab_sources.md`.
+
+## Code — MIT License
+All code, notebooks, and scripts (`labs/`, `data/*.py`) are licensed under the **MIT License**:
+
+MIT License
+
+Copyright (c) 2025 A. B. Koc / Koc Forage Robotics Research Group, Clemson University
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+Note: the underlying research papers and theses in `references/lab_sources.md` remain under their
+own respective publisher copyrights. This license covers the course materials in this repository,
+not those source publications.
