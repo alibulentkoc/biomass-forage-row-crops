@@ -4,12 +4,18 @@ Lab 5 — Regression and Machine Learning Models for Biomass Prediction
 Fits and compares three models predicting DRY biomass (kg/ha) from structural and
 spectral covariates, and reports RMSE, MAE, R², and bias for each.
 
-Dataset: data/synthetic/forage_biomass_synthetic.csv (SYNTHETIC — see data/README.md)
-Swap in your own data with the same columns to use this on real measurements.
+Two data sources:
+  (default) data/synthetic/forage_biomass_synthetic.csv — the structural dataset
+            (delta_h, NDVI, ...) with deliberate QA errors (see data/README.md).
+  (--from-lab4) labs/lab4_field_spectral_join/output/model_ready.csv — the REAL joined
+            table you built in Lab 4 (biomass + indices per plot). This is the cumulative
+            path: Lab 4's output flows straight into Lab 5 with no manual editing.
 
 Run:
     python labs/lab5_modeling/lab5_model_comparison.py
+    python labs/lab5_modeling/lab5_model_comparison.py --from-lab4
 """
+import argparse
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -25,7 +31,9 @@ try:
 except Exception:
     HAS_XGB = False
 
-DATA = Path(__file__).resolve().parents[2] / "data" / "synthetic" / "forage_biomass_synthetic.csv"
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data" / "synthetic" / "forage_biomass_synthetic.csv"
+LAB4 = ROOT / "labs" / "lab4_field_spectral_join" / "output" / "model_ready.csv"
 
 def load_and_clean(path):
     df = pd.read_csv(path)
@@ -45,14 +53,30 @@ def metrics(y_true, y_pred):
     return rmse, mae, r2, bias
 
 def main():
-    df = load_and_clean(DATA)
-    # one-hot encode species so a single model can span crops
-    X = pd.get_dummies(
-        df[["delta_h_cm", "ndvi", "veg_coverage_pct", "tmax_c",
-            "harvest_interval_days", "species"]],
-        columns=["species"], drop_first=True,
-    )
-    y = df["dry_biomass_kg_ha"].values
+    ap = argparse.ArgumentParser(description="Lab 5 — model comparison")
+    ap.add_argument("--from-lab4", action="store_true",
+                    help="use the real joined table built in Lab 4 instead of the synthetic set")
+    args = ap.parse_args()
+
+    if args.from_lab4:
+        if not LAB4.exists():
+            raise SystemExit(f"Lab 4 output not found: {LAB4}\n"
+                             "Run Lab 4 first: python labs/lab4_field_spectral_join/lab4_join.py")
+        df = pd.read_csv(LAB4)
+        feature_cols = ["NDVI", "GNDVI", "SAVI", "NDRE"]
+        X = df[feature_cols].copy()
+        y = df["dry_biomass_kg_ha"].values
+        print(f"Data: Lab 4 joined table ({len(df)} plots) — spectral indices only\n")
+    else:
+        df = load_and_clean(DATA)
+        # one-hot encode species so a single model can span crops
+        X = pd.get_dummies(
+            df[["delta_h_cm", "ndvi", "veg_coverage_pct", "tmax_c",
+                "harvest_interval_days", "species"]],
+            columns=["species"], drop_first=True,
+        )
+        y = df["dry_biomass_kg_ha"].values
+        print(f"Data: synthetic structural set ({len(df)} rows)\n")
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.25, random_state=7
@@ -84,6 +108,9 @@ def main():
     print(" - Does the highest test-R2 model also have the best CV R2? If not, why?")
     print(" - Which covariate does the Random Forest rank most important? (model.feature_importances_)")
     print(" - Is bias near zero, or does a model systematically over/under-predict?")
+    if args.from_lab4:
+        print(" - This run used ONLY spectral indices (no canopy height). Compare its R2 to")
+        print("   the synthetic run that includes delta_h. What does structure add?")
 
 if __name__ == "__main__":
     main()
